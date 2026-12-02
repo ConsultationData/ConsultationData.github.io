@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-01T00:00:00+00:00",
+  "updated": "2026-12-02T08:04:24.114400+00:00",
   "articles": [
     {
       "id": "fr-pbi-001",
@@ -33,72 +33,6 @@
       "theme": "Langage de programmation",
       "subject": "Power BI",
       "excerpt": "Bonnes pratiques autour de la modélisation, du DAX et de l’automatisation pour rendre les rapports Power BI plus robustes et plus efficaces."
-    },
-    {
-      "id": "en-pbi-001",
-      "lang": "en",
-      "title": "Power BI October 2026 Feature Summary",
-      "source": "Microsoft Fabric Community",
-      "date": "2026-10-16",
-      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-october-2026-feature-summary/5374650",
-      "theme": "Data visualization",
-      "subject": "Power BI",
-      "excerpt": "Microsoft’s October update introduces reporting, semantic-model and AI enhancements that expand how organizations build and consume Power BI reports."
-    },
-    {
-      "id": "en-pbi-002",
-      "lang": "en",
-      "title": "Power BI September 2026 Feature Summary",
-      "source": "Microsoft Fabric Community",
-      "date": "2026-09-29",
-      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-september-2026-feature-summary/5325831",
-      "theme": "Data analysis",
-      "subject": "Power BI",
-      "excerpt": "A monthly overview of Power BI developments across reporting, modeling, connectivity and Copilot capabilities for modern analytics teams."
-    },
-    {
-      "id": "en-pbi-003",
-      "lang": "en",
-      "title": "Power BI reporting and semantic model improvements",
-      "source": "Microsoft Fabric Community",
-      "date": "2026-10-16",
-      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-october-2026-feature-summary/5374650",
-      "theme": "Programming language",
-      "subject": "Power BI",
-      "excerpt": "Recent Power BI releases continue to expand modeling, report authoring and developer capabilities used by BI practitioners."
-    },
-    {
-      "id": "en-pq-002",
-      "lang": "en",
-      "title": "Power Query Error Handling: How does error handling work?",
-      "source": "DataScientest",
-      "date": "2024-03-27",
-      "url": "https://datascientest.com/en/power-query-error-handling-how-does-error-handling-work",
-      "theme": "Programming language",
-      "subject": "Power Query",
-      "excerpt": "A practical explanation of error handling in Power Query and how analysts can make transformation pipelines more reliable."
-    },
-    {
-      "id": "en-r-001",
-      "lang": "en",
-      "title": "Positron October Release Highlights",
-      "source": "Posit Open Source",
-      "date": "2026-10-13",
-      "url": "https://opensource.posit.co/blog/2026-10-13_positron-2026-10-release/",
-      "theme": "Programming language",
-      "subject": "R",
-      "excerpt": "The October Positron release adds improvements for R, Python, data connections and modern data-science development workflows."
-    },
-    {
-      "id": "en-r-002",
-      "lang": "en",
-      "title": "Top 5 Positron Takeaways from posit::conf: AI Agents, Polyglot Workflows, and Quarto Notebooks",
-      "source": "Posit",
-      "date": "2026-10-13",
-      "url": "https://posit.co/blog/positron-at-posit-conf-2026",
-      "theme": "Data analysis",
-      "subject": "R",
-      "excerpt": "Posit highlights how R, Python and SQL are converging in modern analytical workflows and how teams are building more reproducible data products."
     },
     {
       "id": "fr-thinkr-r-001",
@@ -143,6 +77,61 @@
       "theme": "Langage de programmation",
       "subject": "R",
       "excerpt": "Un article sur l’évolution de R vers le web et les possibilités offertes par webR pour de nouveaux usages analytiques."
+    },
+    {
+      "id": "en-pbi-001",
+      "lang": "en",
+      "title": "Power BI October 2026 Feature Summary",
+      "source": "Microsoft Fabric Community",
+      "date": "2026-10-16",
+      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-october-2026-feature-summary/5374650",
+      "theme": "Data visualization",
+      "subject": "Power BI",
+      "excerpt": "Microsoft’s October update introduces reporting, semantic-model and AI enhancements that expand how organizations build and consume Power BI reports."
+    },
+    {
+      "id": "en-pbi-003",
+      "lang": "en",
+      "title": "Power BI reporting and semantic model improvements",
+      "source": "Microsoft Fabric Community",
+      "date": "2026-10-16",
+      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-october-2026-feature-summary/5374650",
+      "theme": "Programming language",
+      "subject": "Power BI",
+      "excerpt": "Recent Power BI releases continue to expand modeling, report authoring and developer capabilities used by BI practitioners."
+    },
+    {
+      "id": "en-r-001",
+      "lang": "en",
+      "title": "Positron October Release Highlights",
+      "source": "Posit Open Source",
+      "date": "2026-10-13",
+      "url": "https://opensource.posit.co/blog/2026-10-13_positron-2026-10-release/",
+      "theme": "Programming language",
+      "subject": "R",
+      "excerpt": "The October Positron release adds improvements for R, Python, data connections and modern data-science development workflows."
+    },
+    {
+      "id": "en-r-002",
+      "lang": "en",
+      "title": "Top 5 Positron Takeaways from posit::conf: AI Agents, Polyglot Workflows, and Quarto Notebooks",
+      "source": "Posit",
+      "date": "2026-10-13",
+      "url": "https://posit.co/blog/positron-at-posit-conf-2026",
+      "theme": "Data analysis",
+      "subject": "R",
+      "excerpt": "Posit highlights how R, Python and SQL are converging in modern analytical workflows and how teams are building more reproducible data products."
+    },
+    {
+      "id": "en-pbi-002",
+      "lang": "en",
+      "title": "Power BI September 2026 Feature Summary",
+      "source": "Microsoft Fabric Community",
+      "date": "2026-09-29",
+      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-september-2026-feature-summary/5325831",
+      "theme": "Data analysis",
+      "subject": "Power BI",
+      "excerpt": "A monthly overview of Power BI developments across reporting, modeling, connectivity and Copilot capabilities for modern analytics teams."
     }
   ]
 }
