@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="realisations-interactives.css">
 </head>
 <body>
 
@@ -216,179 +217,135 @@
       </p>
     </div>
 
-    <div class="showcase-frame">
-      <img id="portfolio-image" src="realisations_futuristes.png" alt="Portfolio de réalisations en Business Intelligence">
-      <div class="showcase-glow"></div>
+    <div class="interactive-showcase" aria-label="Tableaux de bord interactifs">
+
+      <article class="interactive-dashboard-card">
+        <div class="interactive-dashboard-frame">
+          <iframe src="telecom.html"
+                  data-src-fr="telecom.html"
+                  data-src-en="telecom-en.html"
+                  title="Télécommunications — tableau de bord interactif"
+                  loading="lazy"></iframe>
+        </div>
+        <div class="interactive-dashboard-info">
+          <div>
+            <h3 data-fr="Télécommunications — Suivi des débranchements"
+                data-en="Telecommunications — Disconnection monitoring">
+              Télécommunications — Suivi des débranchements
+            </h3>
+            <p data-fr="Analyse interactive des débranchements par période, service et raison."
+               data-en="Interactive analysis of disconnections by period, service and reason.">
+              Analyse interactive des débranchements par période, service et raison.
+            </p>
+          </div>
+          <a class="dashboard-fullscreen"
+             href="telecom.html"
+             data-href-fr="telecom.html"
+             data-href-en="telecom-en.html"
+             target="_blank"
+             rel="noopener"
+             data-fr="Plein écran ↗"
+             data-en="Full screen ↗">Plein écran ↗</a>
+        </div>
+      </article>
+
+      <article class="interactive-dashboard-card">
+        <div class="interactive-dashboard-frame">
+          <iframe src="commerce.html"
+                  data-src-fr="commerce.html"
+                  data-src-en="commerce-en.html"
+                  title="Commerce de détail — tableau de bord interactif"
+                  loading="lazy"></iframe>
+        </div>
+        <div class="interactive-dashboard-info">
+          <div>
+            <h3 data-fr="Commerce de détail — Performance des ventes"
+                data-en="Retail — Sales performance">
+              Commerce de détail — Performance des ventes
+            </h3>
+            <p data-fr="Exploration des ventes, quantités, catégories, magasins et groupes de prix."
+               data-en="Explore sales, quantities, categories, stores and price clusters.">
+              Exploration des ventes, quantités, catégories, magasins et groupes de prix.
+            </p>
+          </div>
+          <a class="dashboard-fullscreen"
+             href="commerce.html"
+             data-href-fr="commerce.html"
+             data-href-en="commerce-en.html"
+             target="_blank"
+             rel="noopener"
+             data-fr="Plein écran ↗"
+             data-en="Full screen ↗">Plein écran ↗</a>
+        </div>
+      </article>
+
+      <article class="interactive-dashboard-card">
+        <div class="interactive-dashboard-frame">
+          <iframe src="pharma.html"
+                  data-src-fr="pharma.html"
+                  data-src-en="pharma-en.html"
+                  title="Pharmaceutique — tableau de bord interactif"
+                  loading="lazy"></iframe>
+        </div>
+        <div class="interactive-dashboard-info">
+          <div>
+            <h3 data-fr="Pharmaceutique — Activité et couverture"
+                data-en="Pharmaceutical — Activity and coverage">
+              Pharmaceutique — Activité et couverture
+            </h3>
+            <p data-fr="Analyse des patients, pharmacies, médicaments, assurances et régions."
+               data-en="Analysis of patients, pharmacies, drugs, insurance and regions.">
+              Analyse des patients, pharmacies, médicaments, assurances et régions.
+            </p>
+          </div>
+          <a class="dashboard-fullscreen"
+             href="pharma.html"
+             data-href-fr="pharma.html"
+             data-href-en="pharma-en.html"
+             target="_blank"
+             rel="noopener"
+             data-fr="Plein écran ↗"
+             data-en="Full screen ↗">Plein écran ↗</a>
+        </div>
+      </article>
+
+      <article class="interactive-dashboard-card">
+        <div class="interactive-dashboard-frame">
+          <iframe src="carte.html"
+                  data-src-fr="carte.html"
+                  data-src-en="carte-en.html"
+                  title="Étude cartographique — tableau de bord interactif"
+                  loading="lazy"></iframe>
+        </div>
+        <div class="interactive-dashboard-info">
+          <div>
+            <h3 data-fr="Étude cartographique — Analyse territoriale"
+                data-en="Geographic study — Territorial analysis">
+              Étude cartographique — Analyse territoriale
+            </h3>
+            <p data-fr="Visualisation géographique de l'activité et de la couverture à travers les régions du Québec."
+               data-en="Geographic visualization of activity and coverage across Quebec regions.">
+              Visualisation géographique de l'activité et de la couverture à travers les régions du Québec.
+            </p>
+          </div>
+          <a class="dashboard-fullscreen"
+             href="carte.html"
+             data-href-fr="carte.html"
+             data-href-en="carte-en.html"
+             target="_blank"
+             rel="noopener"
+             data-fr="Plein écran ↗"
+             data-en="Full screen ↗">Plein écran ↗</a>
+        </div>
+      </article>
+
     </div>
 
-    <div class="project-grid">
-      <article class="project-card blue">
-        <div class="project-top">
-          <span class="number">01</span>
-          <span class="project-sector" data-fr="Télécommunications" data-en="Telecommunications">Télécommunications</span>
-        </div>
-
-        <h3 data-fr="Suivi des débranchements" data-en="Disconnection monitoring">Suivi des débranchements</h3>
-
-        <p data-fr="Tableau de bord de suivi des débranchements visant à comparer les tendances dans le temps et à identifier les principaux facteurs associés aux départs clients."
-           data-en="Dashboard designed to monitor disconnections, compare trends over time and identify the main factors associated with customer departures.">
-          Tableau de bord de suivi des débranchements visant à comparer les tendances dans le temps et à identifier les principaux facteurs associés aux départs clients.
-        </p>
-
-        <div class="project-detail">
-          <h4 data-fr="Points clés" data-en="Key points">Points clés</h4>
-          <ul>
-            <li data-fr="Comparaison des débranchements par période."
-                data-en="Comparison of disconnections by period.">
-              Comparaison des débranchements par période.
-            </li>
-            <li data-fr="Analyse par compagnie, service et type de service."
-                data-en="Analysis by company, service and service type.">
-              Analyse par compagnie, service et type de service.
-            </li>
-            <li data-fr="Analyse des raisons de débranchement."
-                data-en="Analysis of disconnection reasons.">
-              Analyse des raisons de débranchement.
-            </li>
-            <li data-fr="Suivi mensuel pour détecter les variations importantes."
-                data-en="Monthly monitoring to detect significant variations.">
-              Suivi mensuel pour détecter les variations importantes.
-            </li>
-          </ul>
-        </div>
-
-        <div class="chips">
-          <span>Power BI</span>
-          <span>KPI</span>
-          <span data-fr="Analyse temporelle" data-en="Time analysis">Analyse temporelle</span>
-        </div>
-      </article>
-
-      <article class="project-card purple">
-        <div class="project-top">
-          <span class="number">02</span>
-          <span class="project-sector" data-fr="Commerce de détail" data-en="Retail">Commerce de détail</span>
-        </div>
-
-        <h3 data-fr="Performance des ventes et des magasins"
-            data-en="Sales and store performance">
-          Performance des ventes et des magasins
-        </h3>
-
-        <p data-fr="Tableau de bord conçu pour suivre les ventes, comparer la performance à l'année précédente et analyser les résultats par catégorie, période et groupe de prix."
-           data-en="Dashboard designed to monitor sales, compare performance with the previous year and analyze results by category, period and pricing group.">
-          Tableau de bord conçu pour suivre les ventes, comparer la performance à l'année précédente et analyser les résultats par catégorie, période et groupe de prix.
-        </p>
-
-        <div class="project-detail">
-          <h4 data-fr="Points clés" data-en="Key points">Points clés</h4>
-          <ul>
-            <li data-fr="Ventes totales et comparaison avec l'année précédente."
-                data-en="Total sales and comparison with the previous year.">
-              Ventes totales et comparaison avec l'année précédente.
-            </li>
-            <li data-fr="Analyse par jour de la semaine et par catégorie."
-                data-en="Analysis by day of the week and category.">
-              Analyse par jour de la semaine et par catégorie.
-            </li>
-            <li data-fr="Suivi des quantités vendues par groupe de prix."
-                data-en="Monitoring quantities sold by pricing group.">
-              Suivi des quantités vendues par groupe de prix.
-            </li>
-            <li data-fr="Lecture de la clientèle et de la performance des magasins."
-                data-en="Customer and store performance analysis.">
-              Lecture de la clientèle et de la performance des magasins.
-            </li>
-          </ul>
-        </div>
-
-        <div class="chips"><span>Power BI</span><span>Retail</span><span>Segmentation</span></div>
-      </article>
-
-      <article class="project-card cyan">
-        <div class="project-top">
-          <span class="number">03</span>
-          <span class="project-sector" data-fr="Pharmaceutique" data-en="Pharmaceutical">Pharmaceutique</span>
-        </div>
-
-        <h3 data-fr="Accès aux traitements et analyse du marché"
-            data-en="Treatment access and market analysis">
-          Accès aux traitements et analyse du marché
-        </h3>
-
-        <p data-fr="Rapport analytique permettant de suivre l'accès aux médicaments, le nombre de patients et la distribution de l'activité selon les pharmacies et les régions."
-           data-en="Analytical report used to monitor medication access, patient volumes and activity distribution across pharmacies and regions.">
-          Rapport analytique permettant de suivre l'accès aux médicaments, le nombre de patients et la distribution de l'activité selon les pharmacies et les régions.
-        </p>
-
-        <div class="project-detail">
-          <h4 data-fr="Points clés" data-en="Key points">Points clés</h4>
-          <ul>
-            <li data-fr="Nombre de pharmacies et de patients."
-                data-en="Number of pharmacies and patients.">
-              Nombre de pharmacies et de patients.
-            </li>
-            <li data-fr="Comparaison selon le régime d'assurance."
-                data-en="Comparison by insurance plan.">
-              Comparaison selon le régime d'assurance.
-            </li>
-            <li data-fr="Analyse des volumes par pharmacie."
-                data-en="Volume analysis by pharmacy.">
-              Analyse des volumes par pharmacie.
-            </li>
-            <li data-fr="Répartition des patients par région."
-                data-en="Patient distribution by region.">
-              Répartition des patients par région.
-            </li>
-          </ul>
-        </div>
-
-        <div class="chips">
-          <span>Power BI</span>
-          <span>Pharma</span>
-          <span data-fr="Analyse régionale" data-en="Regional analysis">Analyse régionale</span>
-        </div>
-      </article>
-
-      <article class="project-card map">
-        <div class="project-top">
-          <span class="number">04</span>
-          <span class="project-sector" data-fr="Étude cartographique" data-en="Geographic study">Étude cartographique</span>
-        </div>
-
-        <h3 data-fr="Répartition géographique des pharmacies"
-            data-en="Geographic distribution of pharmacies">
-          Répartition géographique des pharmacies
-        </h3>
-
-        <p data-fr="Étude cartographique permettant de visualiser la concentration des pharmacies et des patients afin de mieux comprendre la couverture et les disparités territoriales."
-           data-en="Geographic study used to visualize pharmacy and patient concentration in order to better understand territorial coverage and disparities.">
-          Étude cartographique permettant de visualiser la concentration des pharmacies et des patients afin de mieux comprendre la couverture et les disparités territoriales.
-        </p>
-
-        <div class="project-detail">
-          <h4 data-fr="Points clés" data-en="Key points">Points clés</h4>
-          <ul>
-            <li data-fr="Lecture géographique des volumes." data-en="Geographic interpretation of volumes.">Lecture géographique des volumes.</li>
-            <li data-fr="Comparaison entre régions." data-en="Comparison across regions.">Comparaison entre régions.</li>
-            <li data-fr="Identification des zones à forte ou faible concentration."
-                data-en="Identification of high- and low-concentration areas.">
-              Identification des zones à forte ou faible concentration.
-            </li>
-            <li data-fr="Support à la planification et à l'analyse territoriale."
-                data-en="Support for planning and territorial analysis.">
-              Support à la planification et à l'analyse territoriale.
-            </li>
-          </ul>
-        </div>
-
-        <div class="chips">
-          <span>Power BI</span>
-          <span data-fr="Cartographie" data-en="Mapping">Cartographie</span>
-          <span data-fr="Géospatial" data-en="Geospatial">Géospatial</span>
-        </div>
-      </article>
-    </div>
+    <p class="interactive-demo-note"
+       data-fr="Démonstrations interactives réalisées avec des données entièrement fictives et anonymisées."
+       data-en="Interactive demonstrations built with fully fictional and anonymized data.">
+      Démonstrations interactives réalisées avec des données entièrement fictives et anonymisées.
+    </p>
   </div>
 </section>
 
@@ -616,5 +573,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="realisations-interactives.js"></script>
 </body>
 </html>
