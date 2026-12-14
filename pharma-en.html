@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pharmaceutical – Accès aux traitements</title>
+<title>Pharmaceutical – Treatment Access</title>
 <style>:root{
   color-scheme:dark;
   --bg1:#040b1f;--bg2:#0a1a3c;
@@ -88,7 +88,7 @@ select:focus,input:focus{border-color:rgba(var(--glow),.9)}
   .quote{display:none}
 }
 
-/* Ambiance futuriste (arrière-plan uniquement) */
+/* Futuristic ambience (background only) */
 .stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
    radial-gradient(420px 260px at 88% 8%,rgba(var(--glow),.20),transparent 70%),
@@ -116,8 +116,8 @@ input[type=date]{width:118px}
     <g fill="none" stroke="#22d3ee" stroke-opacity=".8"><rect x="110" y="18" width="70" height="30" rx="15" transform="rotate(35 145 33)" fill="#14b8a633"/><rect x="40" y="50" width="56" height="24" rx="12" transform="rotate(-30 68 62)" fill="#22d3ee22"/><circle cx="160" cy="88" r="14" fill="#14b8a622"/><path d="M160 80v16M152 88h16"/></g>
     <g fill="#22d3ee" fill-opacity=".5"><circle cx="20" cy="20" r="2"/><circle cx="40" cy="30" r="3"/><circle cx="85" cy="12" r="2"/><circle cx="100" cy="95" r="3"/></g></svg></div>
   <div class="hd">
-    <div><h1>Pharmaceutical</h1><p>Accès aux traitements et analysis du marché</p></div>
-    <div class="quote">« Des data<br>pour une meilleure santé »</div>
+    <div><h1>Pharmaceutical</h1><p>Treatment access and market analysis</p></div>
+    <div class="quote">“Data for<br>better health”</div>
   </div>
   <div class="tools">
     <div class="fg"><label>Period</label><div class="row" style="gap:5px"><input type="date" id="d1"><input type="date" id="d2"></div></div>
@@ -127,22 +127,22 @@ input[type=date]{width:118px}
   </div>
   <div class="grid pg">
     <div class="kpis kp" id="kpis"></div>
-    <div class="card"><h3>Number of patients par pharmacie <span>10 premières</span></h3><div class="ch" id="bp"></div></div>
-    <div class="card"><h3>Number of patients par région <span>clic = filtrer</span></h3><div class="ch" id="br"></div></div>
+    <div class="card"><h3>Patients per pharmacy <span>Top 10</span></h3><div class="ch" id="bp"></div></div>
+    <div class="card"><h3>Patients per region <span>click to filter</span></h3><div class="ch" id="br"></div></div>
   </div>
 </div>
-<script>/* Mini bibliothèque de graphiques SVG (aucune dépendance externe) */
+<script>/* Tiny SVG chart library (no external dependency) */
 (function(W){
-const trim=s=>s.replace(/,0$/,'');
-W.fr=(n,d=0)=>Number(n).toLocaleString('fr-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const trim=s=>s.replace(/\.0$/,'');
+W.fr=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 W.compact=v=>{const a=Math.abs(v);
-  if(a>=1e6)return trim(fr(v/1e6,1))+' M';
-  if(a>=1e3)return trim(fr(v/1e3,1))+' k';
+  if(a>=1e6)return trim(fr(v/1e6,1))+'M';
+  if(a>=1e3)return trim(fr(v/1e3,1))+'k';
   return fr(v,v%1?1:0)};
 W.money=v=>{const a=Math.abs(v);
-  if(a>=1e6)return fr(v/1e6,2)+' M$';
-  if(a>=1e3)return fr(v/1e3,1)+' k$';
-  return fr(v,0)+' $'};
+  if(a>=1e6)return '$'+fr(v/1e6,2)+'M';
+  if(a>=1e3)return '$'+fr(v/1e3,1)+'k';
+  return '$'+fr(v,0)};
 W.$=(s,r=document)=>r.querySelector(s);
 W.$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let _id=0;const uid=()=>++_id;
@@ -165,7 +165,7 @@ function wire(el,o){
 }
 const dim=(o,k)=>o.sel&&o.sel.size&&!o.sel.has(String(k))?.3:1;
 
-/* Colonnes verticales */
+/* Vertical bars */
 W.barV=function(el,items,o={}){
   const [w,h]=sz(el),id=uid(),rot=o.rot||0,mb=o.mb||(rot?50:24),ml=o.ml||38,mt=10,mr=6;
   const iw=w-ml-mr,ih=h-mt-mb,T=ticks(Math.max(0,...items.map(d=>d.v))),bw=iw/items.length,bp=Math.min(bw*.2,8);
@@ -176,7 +176,7 @@ W.barV=function(el,items,o={}){
   const step=Math.max(1,Math.ceil((rot?13:Math.max(...items.map(d=>d.label.length))*5.6+6)/bw));
   items.forEach((d,i)=>{
     const x=ml+i*bw,bh=d.v/T.max*ih,y=mt+ih-bh,cx=x+bw/2;
-    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Valeur')} : ${f(d.v)}">
+    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Value')}: ${f(d.v)}">
       <rect class="hit" x="${x}" y="${mt}" width="${bw}" height="${ih}"/>
       <rect class="bar" x="${x+bp}" y="${y}" width="${Math.max(1,bw-2*bp)}" height="${Math.max(0,bh)}" rx="${Math.min(3,bw/4)}" fill="url(#g${id})" opacity="${dim(o,d.k)}"/></g>`;
     if(i%step===0){
@@ -189,7 +189,7 @@ W.barV=function(el,items,o={}){
   el.innerHTML=s+'</svg>';wire(el,o);
 };
 
-/* Barres horizontales */
+/* Horizontal bars */
 W.barH=function(el,items,o={}){
   const [w,h]=sz(el),id=uid(),ml=o.lw||Math.min(120,Math.max(...items.map(d=>d.label.length))*6+8),mr=o.vals===false?8:44,mt=2,mb=o.axis?18:2;
   const iw=w-ml-mr,ih=h-mt-mb,T=ticks(Math.max(0,...items.map(d=>d.v))),rh=ih/items.length;
@@ -199,7 +199,7 @@ W.barH=function(el,items,o={}){
     s+=`<line class="grid-l" x1="${x}" x2="${x}" y1="${mt}" y2="${mt+ih}"/><text x="${x}" y="${h-4}" text-anchor="middle">${compact(v)}</text>`});
   items.forEach((d,i)=>{
     const y=mt+i*rh,bh=Math.min(16,rh*.62),by=y+(rh-bh)/2,bw=d.v/T.max*iw;
-    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Valeur')} : ${f(d.v)}">
+    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Value')}: ${f(d.v)}">
       <rect class="hit" x="0" y="${y}" width="${w}" height="${rh}"/>
       <text x="${ml-6}" y="${by+bh/2+3.5}" text-anchor="end">${esc(d.short||d.label)}</text>
       <rect class="bar" x="${ml}" y="${by}" width="${Math.max(1,bw)}" height="${bh}" rx="2.5" fill="url(#g${id})" opacity="${dim(o,d.k)}"/>
@@ -208,7 +208,7 @@ W.barH=function(el,items,o={}){
   el.innerHTML=s+'</svg>';wire(el,o);
 };
 
-/* Courbes (1 à n séries) */
+/* Line charts (1..n series) */
 W.lineChart=function(el,labels,series,o={}){
   const [w,h]=sz(el),id=uid(),ml=o.ml||38,mr=10,mt=o.legend===false?10:22,rot=o.rot||0,mb=o.mb||(rot?40:24);
   const iw=w-ml-mr,ih=h-mt-mb,n=labels.length,band=iw/n;
@@ -229,7 +229,7 @@ W.lineChart=function(el,labels,series,o={}){
   });
   labels.forEach((l,i)=>{
     const key=o.keys?o.keys[i]:i;
-    const tip=`<b>${esc(l)}</b>`+series.map(x=>x.vals[i]==null?'':`<i style="background:${x.color}"></i>${esc(x.name)} : ${f(x.vals[i])}<br>`).join('');
+    const tip=`<b>${esc(l)}</b>`+series.map(x=>x.vals[i]==null?'':`<i style="background:${x.color}"></i>${esc(x.name)}: ${f(x.vals[i])}<br>`).join('');
     s+=`<g class="col" data-k="${esc(key)}" data-tip="${esc(tip)}"><rect class="hit" x="${ml+band*i}" y="${mt}" width="${band}" height="${ih}"/><line class="guide" x1="${X(i)}" x2="${X(i)}" y1="${mt}" y2="${mt+ih}"/>`+
       series.map(x=>x.vals[i]==null?'':`<circle class="dot" cx="${X(i)}" cy="${Y(x.vals[i])}" r="${band>26?3:2.2}" fill="${x.color}" stroke="#0a1a3c" stroke-width="1"/>`).join('')+'</g>';
   });
@@ -237,7 +237,7 @@ W.lineChart=function(el,labels,series,o={}){
   el.innerHTML=s+'</svg>';wire(el,o);
 };
 
-/* Anneau + légende */
+/* Donut + legend */
 W.donut=function(el,items,o={}){
   const [w,h]=sz(el),tot=items.reduce((a,d)=>a+d.v,0)||1,wide=w>260;
   const d=wide?Math.min(h,w*.52)-6:Math.min(h-60,w)-6,r=d/2-8,th=Math.max(10,r*.34),C=2*Math.PI*(r-th/2),cx=d/2+4,cy=wide?h/2:d/2+4;
@@ -245,9 +245,9 @@ W.donut=function(el,items,o={}){
   let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`,acc=0;
   items.forEach((it,i)=>{
     const len=it.v/tot*C,gap=items.length>1?Math.min(2.5,len*.2):0;
-    s+=`<circle class="sl" data-k="${esc(it.k)}" data-tip="<b>${esc(it.label)}</b>${esc(o.name||'Valeur')} : ${(o.fmt||fr)(it.v)}<br>${fr(it.v/tot*100,1)} %" cx="${cx}" cy="${cy}" r="${r-th/2}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="${th}" stroke-dasharray="${Math.max(0,len-gap)} ${C-Math.max(0,len-gap)}" stroke-dashoffset="${-acc}" transform="rotate(-90 ${cx} ${cy})" opacity="${dim(o,it.k)}"/>`;
+    s+=`<circle class="sl" data-k="${esc(it.k)}" data-tip="<b>${esc(it.label)}</b>${esc(o.name||'Value')}: ${(o.fmt||fr)(it.v)}<br>${fr(it.v/tot*100,1)}%" cx="${cx}" cy="${cy}" r="${r-th/2}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="${th}" stroke-dasharray="${Math.max(0,len-gap)} ${C-Math.max(0,len-gap)}" stroke-dashoffset="${-acc}" transform="rotate(-90 ${cx} ${cy})" opacity="${dim(o,it.k)}"/>`;
     if(it.v/tot>=.05){const an=(acc+len/2)/C*2*Math.PI-Math.PI/2,rr=r-th/2;
-      s+=`<text x="${cx+rr*Math.cos(an)}" y="${cy+rr*Math.sin(an)+3.5}" text-anchor="middle" style="pointer-events:none;fill:#fff;font-size:${th>=22?11:9.5}px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px">${fr(it.v/tot*100,0)} %</text>`}
+      s+=`<text x="${cx+rr*Math.cos(an)}" y="${cy+rr*Math.sin(an)+3.5}" text-anchor="middle" style="pointer-events:none;fill:#fff;font-size:${th>=22?11:9.5}px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px">${fr(it.v/tot*100,0)}%</text>`}
     acc+=len;
   });
   if(o.center)s+=`<text x="${cx}" y="${cy-1}" text-anchor="middle" style="pointer-events:none;fill:var(--txt);font-size:${Math.max(11,Math.min(r*.28,16))}px;font-weight:800">${o.center[0]}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" style="pointer-events:none;font-size:9.5px">${o.center[1]||''}</text>`;
@@ -258,7 +258,7 @@ W.donut=function(el,items,o={}){
   el.innerHTML=s+'</g></svg>';wire(el,o);
 };
 
-/* Contrôles HTML */
+/* HTML controls */
 W.chips=function(el,opts,value,multi,cb){
   const on=k=>multi?value.has(k):value===k;
   el.innerHTML=opts.map(x=>`<button class="chip${on(x.k)?' on':''}" data-k="${esc(x.k)}">${esc(x.label)}</button>`).join('');
@@ -301,7 +301,7 @@ W.kpi=(ic,val,lab,cls)=>`<div class="kpi"><svg viewBox="0 0 24 24">${ICON[ic]}</
 const N=D.d.length,NP=D.pts,NH=D.phs.length,NR=D.regs.length;
 const DMIN=Math.min(...D.d),DMAX=Math.max(...D.d),iso=d=>new Date(d*864e5).toISOString().slice(0,10);
 const S={from:DMIN,to:DMAX,ass:new Set(D.ass.map((_,i)=>String(i))),med:'',reg:new Set()};
-const fm=$('#fm');fm.innerHTML='<option value="">Tous les médicaments</option>'+D.meds.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+const fm=$('#fm');fm.innerHTML='<option value="">All drugs</option>'+D.meds.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 const d1=$('#d1'),d2=$('#d2');d1.min=d2.min=iso(DMIN);d1.max=d2.max=iso(DMAX);
 d1.onchange=()=>{const v=Date.parse(d1.value+'T00:00:00Z')/864e5;if(!isNaN(v)){S.from=Math.min(v,S.to);render()}};
 d2.onchange=()=>{const v=Date.parse(d2.value+'T00:00:00Z')/864e5;if(!isNaN(v)){S.to=Math.max(v,S.from);render()}};

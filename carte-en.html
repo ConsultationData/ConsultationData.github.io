@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Geographic study – Breakdown geographic des pharmacies</title>
+<title>Geographic Study – Pharmacy Distribution</title>
 <style>:root{
   color-scheme:dark;
   --bg1:#040b1f;--bg2:#0a1a3c;
@@ -88,7 +88,7 @@ select:focus,input:focus{border-color:rgba(var(--glow),.9)}
   .quote{display:none}
 }
 
-/* Ambiance futuriste (arrière-plan uniquement) */
+/* Futuristic ambience (background only) */
 .stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
    radial-gradient(420px 260px at 88% 8%,rgba(var(--glow),.20),transparent 70%),
@@ -130,8 +130,8 @@ body{--a:#38bdf8;--b:#3b82f6;--glow:56,189,248;--bg1:#030d26;--bg2:#08224f}
 </style></head>
 <body class="t-map"><div class="stage">
   <div class="hd">
-    <div><h1>Geographic study</h1><p>Breakdown geographic des pharmacies</p></div>
-    <div class="quote">« Des territoires<br>plus en santé »</div>
+    <div><h1>Geographic Study</h1><p>Geographic distribution of pharmacies</p></div>
+    <div class="quote">“Healthier<br>territories”</div>
   </div>
   <div class="tools">
     <div class="fg"><label>Period</label><div style="display:flex;gap:5px"><input type="date" id="d1" style="width:118px"><input type="date" id="d2" style="width:118px"></div></div>
@@ -144,26 +144,26 @@ body{--a:#38bdf8;--b:#3b82f6;--glow:56,189,248;--bg1:#030d26;--bg2:#08224f}
       <div id="kpis" style="display:flex;flex-direction:column;gap:8px"></div>
       <div class="card leg"><h3 id="lt">Number of patients</h3><ul id="legend"></ul><div class="det" id="det" style="margin-top:12px"></div></div>
     </div>
-    <div class="card mapc"><h3 style="padding:2px 6px 0"><span id="mt">Québec · régions A à Q</span><button class="btn" id="zoom">Vue sud</button></h3><div class="ch" id="map"></div></div>
+    <div class="card mapc"><h3 style="padding:2px 6px 0"><span id="mt">Quebec · regions A to Q</span><button class="btn" id="zoom">South view</button></h3><div class="ch" id="map"></div></div>
     <div class="col3">
-      <div class="lbl" style="padding:2px 2px 0">Lecture</div>
+      <div class="lbl" style="padding:2px 2px 0">Reading</div>
       <div id="modes" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div class="compass"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#38bdf8"><circle cx="17" cy="17" r="15" stroke-opacity=".5"/><path d="M17 5l4 12-4 12-4-12z" fill="#38bdf833"/></svg><span>Visualiser<br>Comprendre<br>Agir</span></div>
+      <div class="compass"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#38bdf8"><circle cx="17" cy="17" r="15" stroke-opacity=".5"/><path d="M17 5l4 12-4 12-4-12z" fill="#38bdf833"/></svg><span>Visualize<br>Understand<br>Act</span></div>
     </div>
   </div>
 </div>
-<script>/* Mini bibliothèque de graphiques SVG (aucune dépendance externe) */
+<script>/* Tiny SVG chart library (no external dependency) */
 (function(W){
-const trim=s=>s.replace(/,0$/,'');
-W.fr=(n,d=0)=>Number(n).toLocaleString('fr-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const trim=s=>s.replace(/\.0$/,'');
+W.fr=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 W.compact=v=>{const a=Math.abs(v);
-  if(a>=1e6)return trim(fr(v/1e6,1))+' M';
-  if(a>=1e3)return trim(fr(v/1e3,1))+' k';
+  if(a>=1e6)return trim(fr(v/1e6,1))+'M';
+  if(a>=1e3)return trim(fr(v/1e3,1))+'k';
   return fr(v,v%1?1:0)};
 W.money=v=>{const a=Math.abs(v);
-  if(a>=1e6)return fr(v/1e6,2)+' M$';
-  if(a>=1e3)return fr(v/1e3,1)+' k$';
-  return fr(v,0)+' $'};
+  if(a>=1e6)return '$'+fr(v/1e6,2)+'M';
+  if(a>=1e3)return '$'+fr(v/1e3,1)+'k';
+  return '$'+fr(v,0)};
 W.$=(s,r=document)=>r.querySelector(s);
 W.$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let _id=0;const uid=()=>++_id;
@@ -186,7 +186,7 @@ function wire(el,o){
 }
 const dim=(o,k)=>o.sel&&o.sel.size&&!o.sel.has(String(k))?.3:1;
 
-/* Colonnes verticales */
+/* Vertical bars */
 W.barV=function(el,items,o={}){
   const [w,h]=sz(el),id=uid(),rot=o.rot||0,mb=o.mb||(rot?50:24),ml=o.ml||38,mt=10,mr=6;
   const iw=w-ml-mr,ih=h-mt-mb,T=ticks(Math.max(0,...items.map(d=>d.v))),bw=iw/items.length,bp=Math.min(bw*.2,8);
@@ -197,7 +197,7 @@ W.barV=function(el,items,o={}){
   const step=Math.max(1,Math.ceil((rot?13:Math.max(...items.map(d=>d.label.length))*5.6+6)/bw));
   items.forEach((d,i)=>{
     const x=ml+i*bw,bh=d.v/T.max*ih,y=mt+ih-bh,cx=x+bw/2;
-    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Valeur')} : ${f(d.v)}">
+    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Value')}: ${f(d.v)}">
       <rect class="hit" x="${x}" y="${mt}" width="${bw}" height="${ih}"/>
       <rect class="bar" x="${x+bp}" y="${y}" width="${Math.max(1,bw-2*bp)}" height="${Math.max(0,bh)}" rx="${Math.min(3,bw/4)}" fill="url(#g${id})" opacity="${dim(o,d.k)}"/></g>`;
     if(i%step===0){
@@ -210,7 +210,7 @@ W.barV=function(el,items,o={}){
   el.innerHTML=s+'</svg>';wire(el,o);
 };
 
-/* Barres horizontales */
+/* Horizontal bars */
 W.barH=function(el,items,o={}){
   const [w,h]=sz(el),id=uid(),ml=o.lw||Math.min(120,Math.max(...items.map(d=>d.label.length))*6+8),mr=o.vals===false?8:44,mt=2,mb=o.axis?18:2;
   const iw=w-ml-mr,ih=h-mt-mb,T=ticks(Math.max(0,...items.map(d=>d.v))),rh=ih/items.length;
@@ -220,7 +220,7 @@ W.barH=function(el,items,o={}){
     s+=`<line class="grid-l" x1="${x}" x2="${x}" y1="${mt}" y2="${mt+ih}"/><text x="${x}" y="${h-4}" text-anchor="middle">${compact(v)}</text>`});
   items.forEach((d,i)=>{
     const y=mt+i*rh,bh=Math.min(16,rh*.62),by=y+(rh-bh)/2,bw=d.v/T.max*iw;
-    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Valeur')} : ${f(d.v)}">
+    s+=`<g class="col" data-k="${esc(d.k)}" data-tip="<b>${esc(d.label)}</b>${esc(o.name||'Value')}: ${f(d.v)}">
       <rect class="hit" x="0" y="${y}" width="${w}" height="${rh}"/>
       <text x="${ml-6}" y="${by+bh/2+3.5}" text-anchor="end">${esc(d.short||d.label)}</text>
       <rect class="bar" x="${ml}" y="${by}" width="${Math.max(1,bw)}" height="${bh}" rx="2.5" fill="url(#g${id})" opacity="${dim(o,d.k)}"/>
@@ -229,7 +229,7 @@ W.barH=function(el,items,o={}){
   el.innerHTML=s+'</svg>';wire(el,o);
 };
 
-/* Courbes (1 à n séries) */
+/* Line charts (1..n series) */
 W.lineChart=function(el,labels,series,o={}){
   const [w,h]=sz(el),id=uid(),ml=o.ml||38,mr=10,mt=o.legend===false?10:22,rot=o.rot||0,mb=o.mb||(rot?40:24);
   const iw=w-ml-mr,ih=h-mt-mb,n=labels.length,band=iw/n;
@@ -250,7 +250,7 @@ W.lineChart=function(el,labels,series,o={}){
   });
   labels.forEach((l,i)=>{
     const key=o.keys?o.keys[i]:i;
-    const tip=`<b>${esc(l)}</b>`+series.map(x=>x.vals[i]==null?'':`<i style="background:${x.color}"></i>${esc(x.name)} : ${f(x.vals[i])}<br>`).join('');
+    const tip=`<b>${esc(l)}</b>`+series.map(x=>x.vals[i]==null?'':`<i style="background:${x.color}"></i>${esc(x.name)}: ${f(x.vals[i])}<br>`).join('');
     s+=`<g class="col" data-k="${esc(key)}" data-tip="${esc(tip)}"><rect class="hit" x="${ml+band*i}" y="${mt}" width="${band}" height="${ih}"/><line class="guide" x1="${X(i)}" x2="${X(i)}" y1="${mt}" y2="${mt+ih}"/>`+
       series.map(x=>x.vals[i]==null?'':`<circle class="dot" cx="${X(i)}" cy="${Y(x.vals[i])}" r="${band>26?3:2.2}" fill="${x.color}" stroke="#0a1a3c" stroke-width="1"/>`).join('')+'</g>';
   });
@@ -258,7 +258,7 @@ W.lineChart=function(el,labels,series,o={}){
   el.innerHTML=s+'</svg>';wire(el,o);
 };
 
-/* Anneau + légende */
+/* Donut + legend */
 W.donut=function(el,items,o={}){
   const [w,h]=sz(el),tot=items.reduce((a,d)=>a+d.v,0)||1,wide=w>260;
   const d=wide?Math.min(h,w*.52)-6:Math.min(h-60,w)-6,r=d/2-8,th=Math.max(10,r*.34),C=2*Math.PI*(r-th/2),cx=d/2+4,cy=wide?h/2:d/2+4;
@@ -266,9 +266,9 @@ W.donut=function(el,items,o={}){
   let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`,acc=0;
   items.forEach((it,i)=>{
     const len=it.v/tot*C,gap=items.length>1?Math.min(2.5,len*.2):0;
-    s+=`<circle class="sl" data-k="${esc(it.k)}" data-tip="<b>${esc(it.label)}</b>${esc(o.name||'Valeur')} : ${(o.fmt||fr)(it.v)}<br>${fr(it.v/tot*100,1)} %" cx="${cx}" cy="${cy}" r="${r-th/2}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="${th}" stroke-dasharray="${Math.max(0,len-gap)} ${C-Math.max(0,len-gap)}" stroke-dashoffset="${-acc}" transform="rotate(-90 ${cx} ${cy})" opacity="${dim(o,it.k)}"/>`;
+    s+=`<circle class="sl" data-k="${esc(it.k)}" data-tip="<b>${esc(it.label)}</b>${esc(o.name||'Value')}: ${(o.fmt||fr)(it.v)}<br>${fr(it.v/tot*100,1)}%" cx="${cx}" cy="${cy}" r="${r-th/2}" fill="none" stroke="${cols[i%cols.length]}" stroke-width="${th}" stroke-dasharray="${Math.max(0,len-gap)} ${C-Math.max(0,len-gap)}" stroke-dashoffset="${-acc}" transform="rotate(-90 ${cx} ${cy})" opacity="${dim(o,it.k)}"/>`;
     if(it.v/tot>=.05){const an=(acc+len/2)/C*2*Math.PI-Math.PI/2,rr=r-th/2;
-      s+=`<text x="${cx+rr*Math.cos(an)}" y="${cy+rr*Math.sin(an)+3.5}" text-anchor="middle" style="pointer-events:none;fill:#fff;font-size:${th>=22?11:9.5}px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px">${fr(it.v/tot*100,0)} %</text>`}
+      s+=`<text x="${cx+rr*Math.cos(an)}" y="${cy+rr*Math.sin(an)+3.5}" text-anchor="middle" style="pointer-events:none;fill:#fff;font-size:${th>=22?11:9.5}px;font-weight:700;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px">${fr(it.v/tot*100,0)}%</text>`}
     acc+=len;
   });
   if(o.center)s+=`<text x="${cx}" y="${cy-1}" text-anchor="middle" style="pointer-events:none;fill:var(--txt);font-size:${Math.max(11,Math.min(r*.28,16))}px;font-weight:800">${o.center[0]}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" style="pointer-events:none;font-size:9.5px">${o.center[1]||''}</text>`;
@@ -279,7 +279,7 @@ W.donut=function(el,items,o={}){
   el.innerHTML=s+'</g></svg>';wire(el,o);
 };
 
-/* Contrôles HTML */
+/* HTML controls */
 W.chips=function(el,opts,value,multi,cb){
   const on=k=>multi?value.has(k):value===k;
   el.innerHTML=opts.map(x=>`<button class="chip${on(x.k)?' on':''}" data-k="${esc(x.k)}">${esc(x.label)}</button>`).join('');
@@ -322,13 +322,13 @@ W.kpi=(ic,val,lab,cls)=>`<div class="kpi"><svg viewBox="0 0 24 24">${ICON[ic]}</
 const N=D.d.length,NP=D.pts,NH=D.phs.length,NR=D.regs.length;
 const DMIN=Math.min(...D.d),DMAX=Math.max(...D.d),iso=d=>new Date(d*864e5).toISOString().slice(0,10);
 const MODES={
-  acc:{label:'Accessibility',sub:'Pharmacys par région',title:'Number of pharmacies',ic:'pharm',v:r=>r.ph,f:v=>fr(v)},
-  cov:{label:'Coverage',sub:'Patients by region',title:'Number of patients',ic:'users',v:r=>r.pt,f:v=>fr(v)},
-  opp:{label:'Opportunities',sub:'Patients by pharmacy',title:'Patients by pharmacy',ic:'pin',v:r=>r.ph?r.pt/r.ph:0,f:v=>fr(v,1)},
-  plan:{label:'Planification',sub:'Ordonnances (Rx)',title:'Ordonnances (Rx)',ic:'chart',v:r=>r.rx,f:v=>fr(v)}
+  acc:{label:'Accessibility',sub:'Pharmacies per region',title:'Number of pharmacies',ic:'pharm',v:r=>r.ph,f:v=>fr(v)},
+  cov:{label:'Coverage',sub:'Patients per region',title:'Number of patients',ic:'users',v:r=>r.pt,f:v=>fr(v)},
+  opp:{label:'Opportunities',sub:'Patients per pharmacy',title:'Patients per pharmacy',ic:'pin',v:r=>r.ph?r.pt/r.ph:0,f:v=>fr(v,1)},
+  plan:{label:'Planning',sub:'Prescriptions (Rx)',title:'Prescriptions (Rx)',ic:'chart',v:r=>r.rx,f:v=>fr(v)}
 };
 const S={from:DMIN,to:DMAX,ass:new Set(D.ass.map((_,i)=>String(i))),med:'',mode:'cov',zoom:false,sel:-1};
-const fm=$('#fm');fm.innerHTML='<option value="">Tous les médicaments</option>'+D.meds.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+const fm=$('#fm');fm.innerHTML='<option value="">All drugs</option>'+D.meds.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 const d1=$('#d1'),d2=$('#d2');d1.min=d2.min=iso(DMIN);d1.max=d2.max=iso(DMAX);
 d1.onchange=()=>{const v=Date.parse(d1.value+'T00:00:00Z')/864e5;if(!isNaN(v)){S.from=Math.min(v,S.to);render()}};
 d2.onchange=()=>{const v=Date.parse(d2.value+'T00:00:00Z')/864e5;if(!isNaN(v)){S.to=Math.max(v,S.from);render()}};
@@ -336,12 +336,12 @@ fm.onchange=()=>{S.med=fm.value;render()};
 $('#rst').onclick=()=>{S.from=DMIN;S.to=DMAX;S.ass=new Set(D.ass.map((_,i)=>String(i)));S.med='';S.sel=-1;fm.value='';render()};
 $('#zoom').onclick=()=>{S.zoom=!S.zoom;render()};
 
-/* Regions : GeoJSON fourni (limites administratives du Québec) */
+/* Regions: supplied GeoJSON (Quebec administrative boundaries) */
 function ringArea(r){let s=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];s+=p[0]*q[1]-q[0]*p[1]}return s/2}
 function centroid(r){let a=ringArea(r),x=0,y=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],f=p[0]*q[1]-q[0]*p[1];x+=(p[0]+q[0])*f;y+=(p[1]+q[1])*f}return[x/(6*a),y/(6*a)]}
 const LL=D.regs.map(()=>({lat:0,lon:0}));
 D.geo.forEach(g=>{const big=g.rings.slice().sort((a,b)=>Math.abs(ringArea(b))-Math.abs(ringArea(a)))[0],c=centroid(big);LL[g.i]={lon:c[0],lat:c[1]}});
-/* Projection conique conforme de Lambert */
+/* Lambert conformal conic projection */
 const rad=Math.PI/180,P1=46*rad,P2=60*rad,P0=44*rad,L0=-68.5*rad;
 const nn=Math.log(Math.cos(P1)/Math.cos(P2))/Math.log(Math.tan(Math.PI/4+P2/2)/Math.tan(Math.PI/4+P1/2));
 const FF=Math.cos(P1)*Math.pow(Math.tan(Math.PI/4+P1/2),nn)/nn,R0=FF/Math.pow(Math.tan(Math.PI/4+P0/2),nn);
@@ -363,15 +363,15 @@ function render(){
   d1.value=iso(S.from);d2.value=iso(S.to);
   chips($('#fa'),D.ass.map((l,i)=>({k:String(i),label:l})),S.ass,true,k=>{if(S.ass.has(k)){if(S.ass.size>1)S.ass.delete(k)}else S.ass.add(k);render()});
   const c=compute(),M=MODES[S.mode],vals=c.R.map(M.v),mx=Math.max(...vals,1e-9);
-  $('#kpis').innerHTML=kpi('pharm',fr(c.kh),'Pharmacys')+kpi('users',fr(c.kp),'Patients')+kpi('pin',fr(c.R.filter(r=>r.pt>0).length),'Regions');
+  $('#kpis').innerHTML=kpi('pharm',fr(c.kh),'Pharmacies')+kpi('users',fr(c.kp),'Patients')+kpi('pin',fr(c.R.filter(r=>r.pt>0).length),'Regions');
   $('#modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode${k===S.mode?' on':''}" data-m="${k}"><svg viewBox="0 0 24 24">${ICON[m.ic]}</svg><span>${m.label}<small>${m.sub}</small></span></button>`).join('');
   $('#modes').onclick=e=>{const b=e.target.closest('.mode');if(b){S.mode=b.dataset.m;render()}};
-  $('#zoom').textContent=S.zoom?'Vue complète':'Vue sud';
+  $('#zoom').textContent=S.zoom?'Full view':'South view';
   const thr=[.6,.35,.2,.1,.04].map(f=>nice2(mx*f)),bin=v=>v>=thr[0]?0:v>=thr[1]?1:v>=thr[2]?2:v>=thr[3]?3:v>=thr[4]?4:5,fm_=M.f;
   $('#lt').textContent=M.title;
   $('#legend').innerHTML=thr.map((t,i)=>`<li><i style="background:${COLS[i]}"></i>${i===0?'> '+fm_(t):fm_(t)+' – '+fm_(thr[i-1])}</li>`).join('')+`<li><i style="background:${COLS[5]}"></i>&lt; ${fm_(thr[4])}</li>`;
   const sr=S.sel>=0?c.R[S.sel]:null;
-  $('#det').innerHTML=sr?`<b>${D.regs[S.sel].n}</b><div>Patients<span>${fr(sr.pt)}</span></div><div>Pharmacys<span>${fr(sr.ph)}</span></div><div>Pat. / pharmacie<span>${sr.ph?fr(sr.pt/sr.ph,1):'—'}</span></div><div>Ordonnances<span>${fr(sr.rx)}</span></div>`:'<span style="color:var(--mut)">Cliquez sur une bulle pour le détail d\'une région.</span>';
+  $('#det').innerHTML=sr?`<b>${D.regs[S.sel].n}</b><div>Patients<span>${fr(sr.pt)}</span></div><div>Pharmacies<span>${fr(sr.ph)}</span></div><div>Patients / pharmacy<span>${sr.ph?fr(sr.pt/sr.ph,1):'—'}</span></div><div>Prescriptions<span>${fr(sr.rx)}</span></div>`:'<span style="color:var(--mut)">Click a bubble or a region for details.</span>';
   drawMap(c,vals,mx,bin,M);
 }
 function drawMap(c,vals,mx,bin,M){
@@ -395,14 +395,14 @@ function drawMap(c,vals,mx,bin,M){
   D.geo.forEach(g=>{
     const d=g.rings.map(r=>r.map((p,j)=>{const q=T(p[0],p[1]);return(j?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('')+'Z').join('');
     const r=c.R[g.i],v=vals[g.i];
-    const tip=`<b>${D.regs[g.i].n}</b>${M.title} : ${M.f(v)}<br>Patients : ${fr(r.pt)}<br>Pharmacys : ${fr(r.ph)}`;
+    const tip=`<b>${D.regs[g.i].n}</b>${M.title}: ${M.f(v)}<br>Patients: ${fr(r.pt)}<br>Pharmacies: ${fr(r.ph)}`;
     s+=`<path class="reg" data-k="${g.i}" data-tip="${esc(tip)}" d="${d}" fill="${COLS[bin(v)]}" fill-opacity="${S.sel===g.i?.55:.34}" stroke="${S.sel===g.i?'#fff':'#7dd3fc'}" stroke-opacity=".8" stroke-width="${S.sel===g.i?2:.9}" stroke-linejoin="round"/>`});
   s+='</g>';
   const Rmax=Math.min(w,h)*(S.zoom?.052:.04);
   const order=c.R.map((r,i)=>i).sort((a,b)=>vals[b]-vals[a]);
   order.forEach(i=>{
     const [x,y]=T(LL[i].lon,LL[i].lat),v=vals[i],rr=v>0?Math.max(4,Rmax*Math.sqrt(v/mx)):3,col=COLS[bin(v)],r=c.R[i];
-    const tip=`<b>${D.regs[i].n}</b>${M.title} : ${M.f(v)}<br>Patients : ${fr(r.pt)}<br>Pharmacys : ${fr(r.ph)}`;
+    const tip=`<b>${D.regs[i].n}</b>${M.title}: ${M.f(v)}<br>Patients: ${fr(r.pt)}<br>Pharmacies: ${fr(r.ph)}`;
     s+=`<g class="bub" data-k="${i}" data-tip="${esc(tip)}" opacity="${S.sel>=0&&S.sel!==i?.4:1}"><circle cx="${x}" cy="${y}" r="${rr}" fill="${col}" fill-opacity=".62" stroke="${S.sel===i?'#fff':col}" stroke-width="${S.sel===i?2:1}" style="filter:drop-shadow(0 0 7px ${col})"/>${rr>=9?`<text x="${x}" y="${y+3.5}" text-anchor="middle" style="font-size:${Math.min(13,rr*.8)}px;font-weight:700;fill:#031028;pointer-events:none">${D.regs[i].n.replace('Region ','')}</text>`:''}</g>`;
   });
   el.innerHTML=s+'</svg>';
